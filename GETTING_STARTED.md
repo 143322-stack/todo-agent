@@ -17,7 +17,8 @@ npm run dev
 
 1. 在项目根目录将 `.env.example` 复制为 `.env`。
 2. 在 `.env` 中填写 [DeepSeek 开放平台](https://platform.deepseek.com/) 的 API Key。可通过 `DEEPSEEK_MODEL` 更换模型。
-3. 重启开发服务。在服务端使用 [server/model.ts](server/model.ts) 导出的 `getModelClient()` 获取客户端，使用 `model` 读取配置的模型名称。只有发起模型请求才会产生调用费用。
+3. 把 `ENABLE_MODEL_FALLBACK` 设为 `1` 才会在规则未命中时发起模型请求；默认关闭，不产生调用费用。
+4. 重启开发服务。在服务端使用 [server/model.ts](server/model.ts) 导出的 `getModelClient()` 获取客户端，使用 `model` 读取配置的模型名称。
 
 ## 代码入口
 
